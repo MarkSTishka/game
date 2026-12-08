@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12251d">
+  <meta name="description" content="Explore Greenhaven Meadow, fight through enemy waves, and build your party.">
+  <title>Greenhaven Meadow</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Greenhaven Meadow home">
+        <span class="brand-mark">G</span>
+        <span><strong>GREENHAVEN</strong><small>MEADOW ADVENTURE</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="online-dot"></span>
+        <span>YOUR PARTY IS READY</span>
+        <span class="wave-pill" id="wave-label">WAVE 1</span>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Game">
+      <div class="world-card">
+        <div class="world-heading">
+          <div>
+            <p class="eyebrow">THE GRASSLANDS</p>
+            <h1>Greenhaven Meadow</h1>
+          </div>
+          <p class="world-hint">Click an enemy to attack</p>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="world" width="1008" height="428" aria-label="Meadow game map"></canvas>
+        </div>
+        <div class="world-footer">
+          <span><i class="legend-dot grass"></i> Meadow</span>
+          <span><i class="legend-dot water"></i> Water</span>
+          <span><i class="legend-dot enemy"></i> Enemy</span>
+          <span><i class="legend-dot undead"></i> Undead ally</span>
+          <span class="keyboard-hint">WASD move <b>·</b> Space jump <b>·</b> E raise dead</span>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel hero-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACTIVE HERO</p>
+              <h2 id="hero-name">Knight</h2>
+            </div>
+            <span class="hero-emblem" id="hero-emblem">K</span>
+          </div>
+          <p class="hero-role" id="hero-role">Brave guardian</p>
+          <div class="stat-row"><span>Health</span><strong id="hero-health-text">100 / 100</strong></div>
+          <div class="meter"><span id="hero-health-bar"></span></div>
+          <div class="hero-stats">
+            <div><small>DAMAGE</small><strong id="hero-damage">20</strong></div>
+            <div><small>COINS</small><strong id="hero-coins">0</strong></div>
+            <div><small>WAVE</small><strong id="hero-wave">1</strong></div>
+          </div>
+          <p class="armor-line" id="hero-armor">Armor: none</p>
+        </section>
+
+        <section class="panel party-panel">
+          <div class="section-title"><h2>Your party</h2><span>CLICK TO SWITCH</span></div>
+          <div class="party-list" id="party-list"></div>
+        </section>
+
+        <section class="panel actions-panel">
+          <div class="section-title"><h2>Actions</h2><span>YOUR TURN</span></div>
+          <div class="action-grid">
+            <button class="action-button primary" id="heal-button" type="button">✚ <span>Heal party</span><kbd>H</kbd></button>
+            <button class="action-button magic" id="raise-button" type="button">✦ <span>Raise dead</span><kbd>E</kbd></button>
+            <button class="action-button shop-button" id="shop-button" type="button">◈ <span>Open armory</span><kbd>B</kbd></button>
+          </div>
+          <div class="move-pad" aria-label="Movement controls">
+            <button type="button" data-move="0,-1" aria-label="Move up">↑</button>
+            <button type="button" data-move="-1,0" aria-label="Move left">←</button>
+            <button type="button" data-move="0,1" aria-label="Move down">↓</button>
+            <button type="button" data-move="1,0" aria-label="Move right">→</button>
+            <button type="button" class="jump-button" id="jump-button">Jump <kbd>SPACE</kbd></button>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="bottom-layout">
+      <section class="panel chat-panel">
+        <div class="section-title"><h2>Meadow chat</h2><span>YOUR PARTY CAN HEAR YOU</span></div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Send a message</label>
+          <input id="chat-input" maxlength="48" autocomplete="off" placeholder="Say something to your friends...">
+          <button type="submit" aria-label="Send message">Send <span>↗</span></button>
+        </form>
+      </section>
+      <section class="panel guide-panel">
+        <p class="eyebrow">HOW TO PLAY</p>
+        <p><strong>Explore</strong> with WASD or the arrows. <strong>Left-click</strong> a nearby enemy to attack. Your team and undead fight alongside you.</p>
+        <p class="boss-note">A boss appears every fifth wave. Survive, earn coins, and gear up in the armory.</p>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="shop-dialog" id="shop-dialog">
+    <div class="shop-heading">
+      <div><p class="eyebrow">GREENHAVEN SUPPLIES</p><h2>Armor armory</h2></div>
+      <button class="close-button" id="close-shop" type="button" aria-label="Close armory">×</button>
+    </div>
+    <p class="shop-balance">Your coins: <strong id="shop-coins">0</strong></p>
+    <div class="shop-items" id="shop-items"></div>
+    <p class="shop-footnote">Armor reduces every incoming hit. Each piece can only be bought once per hero.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
